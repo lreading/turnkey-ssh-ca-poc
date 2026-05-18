@@ -1,0 +1,32 @@
+[package]
+name = "turnkey-ssh-ca-poc"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "turnkey_ssh_ca_poc"
+path = "src/lib.rs"
+
+[[bin]]
+name = "turnkey-ssh-ca-poc"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4", features = ["derive", "env"] }
+dotenvy = "0.15"
+hex = "0.4"
+p256 = { version = "0.14.0-rc.9", features = ["ecdsa"] }
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+ssh-key = { version = "0.7.0-rc.10", features = ["p256", "ed25519"] }
+time = "0.3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+turnkey_api_key_stamper = "0.6.2"
+turnkey_client = "0.6.2"
+
+[dev-dependencies]
+tempfile = "3"
